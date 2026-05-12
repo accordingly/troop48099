@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troop 48099 — Summer 2026 Planning Guide</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Georgia, serif;
+      background: #FFFBF0;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    #header {
+      background: #00573F;
+      padding: 24px 20px 16px;
+      text-align: center;
+    }
+    #header .council {
+      font-size: 13px; color: #FFC72C; font-weight: 700;
+      letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px;
+    }
+    #header h1 { color: white; font-size: 26px; font-weight: 900; letter-spacing: -0.5px; margin-bottom: 4px; }
+    #header .sub { color: #A8D5BE; font-size: 13px; }
+    #header .badge {
+      display: inline-block; margin-top: 12px;
+      background: #FFC72C; color: #00573F;
+      font-weight: 800; font-size: 12px;
+      border-radius: 20px; padding: 4px 14px; letter-spacing: 1px;
+    }
+
+    /* Tabs */
+    #tabs {
+      display: flex; background: white;
+      border-bottom: 3px solid #00573F;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      flex: 1; padding: 12px 8px; border: none;
+      background: white; color: #444;
+      font-weight: 700; font-size: 13px;
+      cursor: pointer; transition: background 0.15s;
+      font-family: Georgia, serif; white-space: nowrap;
+    }
+    .tab-btn.active { background: #00573F; color: white; }
+
+    /* Content */
+    #content { max-width: 680px; margin: 0 auto; padding: 20px 16px; }
+    .section { display: none; }
+    .section.visible { display: block; }
+
+    .intro { color: #555; margin-bottom: 24px; font-size: 14px; line-height: 1.6; }
+
+    /* Legend */
+    .legend { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .legend-item {
+      display: inline-flex; align-items: center; gap: 5px;
+      border-radius: 20px; padding: 3px 10px;
+      font-size: 12px; font-weight: 600;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+    /* Calendar */
+    .month-label {
+      background: #00573F; color: white;
+      padding: 6px 14px; border-radius: 6px;
+      font-weight: 700; font-size: 15px;
+      margin-bottom: 8px; display: inline-block;
+    }
+    .month-group { margin-bottom: 20px; }
+    .month-entries { border-left: 3px solid #FFC72C; padding-left: 12px; }
+    .cal-entry {
+      border-radius: 8px; padding: 10px 14px;
+      margin-bottom: 8px; cursor: pointer;
+      border: 1px solid;
+    }
+    .cal-entry-header {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cal-entry-left { display: flex; align-items: center; gap: 10px; }
+    .cal-date { font-weight: 700; font-size: 14px; }
+    .cal-label { font-size: 14px; }
+    .cal-chevron { font-size: 12px; color: #888; }
+    .cal-note { margin: 8px 0 0 20px; font-size: 13px; color: #333; line-height: 1.6; display: none; }
+    .cal-note.open { display: block; }
+
+    /* Field Trips */
+    .trip-legend { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .trip-legend-item {
+      border-radius: 20px; padding: 3px 10px;
+      font-size: 12px; font-weight: 600; border: 1px solid;
+    }
+    .trip-card { border: 2px solid; border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+    .trip-header {
+      padding: 12px 16px; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .trip-header-left { display: flex; align-items: center; gap: 8px; }
+    .trip-icon { font-size: 22px; }
+    .trip-title { font-weight: 800; font-size: 15px; }
+    .trip-meta { font-size: 12px; color: #666; }
+    .trip-body { padding: 12px 16px; border-top: 1px solid #ddd; background: white; display: none; }
+    .trip-body.open { display: block; }
+    .trip-desc { font-size: 13px; line-height: 1.6; margin-bottom: 8px; }
+    .trip-badge {
+      background: #E8F5E9; border-radius: 6px;
+      padding: 8px 12px; margin-bottom: 8px; font-size: 12px;
+    }
+    .trip-badge strong { color: #00573F; }
+    .trip-action {
+      background: #FFF3CD; border-radius: 6px;
+      padding: 8px 12px; font-size: 12px;
+    }
+    .trip-action strong { color: #8B6914; }
+    .trip-tip {
+      background: #E3F2FD; border: 1px dashed #1976D2;
+      border-radius: 8px; padding: 12px; margin-top: 4px;
+      font-size: 13px; color: #1565C0;
+    }
+
+    /* Meetings */
+    .meeting-tip {
+      background: #FFF3CD; border: 1px solid #FFC72C;
+      border-radius: 8px; padding: 8px 12px;
+      margin-bottom: 20px; font-size: 13px;
+    }
+    .meeting-month { margin-bottom: 28px; }
+    .meeting-month-header {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .meeting-month-label {
+      background: #00573F; color: white;
+      padding: 5px 14px; border-radius: 20px;
+      font-weight: 700; font-size: 14px;
+    }
+    .meeting-month-sub { color: #666; font-size: 13px; }
+    .meeting-options { display: flex; flex-direction: column; gap: 10px; }
+    .meeting-option {
+      border: 2px solid #DDD; border-radius: 10px;
+      background: white; overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .meeting-option.chosen { border-color: #00573F; background: #F0FAF5; }
+    .meeting-option-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; cursor: pointer;
+    }
+    .meeting-radio {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      border: 2px solid #CCC; background: white;
+      cursor: pointer; display: flex; align-items: center;
+      justify-content: center; font-weight: 900; font-size: 14px;
+      color: white; transition: all 0.15s;
+    }
+    .meeting-radio.chosen { border-color: #00573F; background: #00573F; }
+    .meeting-option-title { font-weight: 700; font-size: 14px; }
+    .meeting-option-level { font-size: 12px; color: #777; }
+    .meeting-option-body {
+      padding: 0 14px 14px 50px;
+      border-top: 1px solid #EEE; display: none;
+    }
+    .meeting-option-body.open { display: block; }
+    .meeting-desc { font-size: 13px; margin: 10px 0 8px; line-height: 1.6; }
+    .meeting-activities-label { font-weight: 600; font-size: 12px; color: #00573F; margin-bottom: 4px; }
+    .meeting-activities { margin: 0; padding-left: 18px; }
+    .meeting-activities li { font-size: 13px; margin-bottom: 3px; }
+    .meeting-chosen-banner {
+      margin-top: 10px; background: #E8F5E9;
+      border: 1px solid #00573F; border-radius: 6px;
+      padding: 8px 12px; font-size: 13px;
+      color: #00573F; font-weight: 600; display: none;
+    }
+    .meeting-chosen-banner.visible { display: block; }
+
+    footer {
+      text-align: center; color: #999; font-size: 11px;
+      margin-top: 10px; padding: 0 16px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="header">
+  <div class="council">Girl Scouts of Northern Illinois</div>
+  <h1>🍀 Troop 48099</h1>
+  <div class="sub">Summer 2026 Planning Guide · Northbrook, IL</div>
+  <div class="badge">DAISIES &amp; BROWNIES · AGES 4–9</div>
+</div>
+
+<div id="tabs">
+  <button class="tab-btn active" onclick="switchTab('calendar')">📅 GS Calendar</button>
+  <button class="tab-btn" onclick="switchTab('trips')">🗺️ Field Trips</button>
+  <button class="tab-btn" onclick="switchTab('meetings')">🌸 Meeting Themes</button>
+</div>
+
+<div id="content">
+
+  <!-- CALENDAR -->
+  <div id="section-calendar" class="section visible">
+    <p class="intro">Key Girl Scout dates from now through Spring 2027 — your first full troop year. Tap any entry for details and tips.</p>
+
+    <div class="legend">
+      <span class="legend-item" style="background:#E8F5E9;border:1px solid #00573F"><span class="dot" style="background:#00573F"></span>Troop</span>
+      <span class="legend-item" style="background:#FFF3CD;border:1px solid #FFC72C"><span class="dot" style="background:#FFC72C"></span>GS Holiday</span>
+      <span class="legend-item" style="background:#FDE8D8;border:1px solid #E67E22"><span class="dot" style="background:#E67E22"></span>Fundraising</span>
+      <span class="legend-item" style="background:#E3F2FD;border:1px solid #1976D2"><span class="dot" style="background:#1976D2"></span>National</span>
+      <span class="legend-item" style="background:#F3E5F5;border:1px solid #7B1FA2"><span class="dot" style="background:#7B1FA2"></span>Service</span>
+      <span class="legend-item" style="background:#F5F5F5;border:1px solid #757575"><span class="dot" style="background:#757575"></span>Admin</span>
+      <span class="legend-item" style="background:#E8EAF6;border:1px solid #3949AB"><span class="dot" style="background:#3949AB"></span>Civic</span>
+    </div>
+
+    <div id="calendar-entries"></div>
+  </div>
+
+  <!-- FIELD TRIPS -->
+  <div id="section-trips" class="section">
+    <p class="intro">A travel progression: start local, then build up to day trips and eventually overnights. Customized for Northbrook and the interests your troop expressed!</p>
+    <div class="trip-legend">
+      <span class="trip-legend-item" style="background:#E8F5E9;border-color:#00573F">📍 Local Field Trip</span>
+      <span class="trip-legend-item" style="background:#FFF3CD;border-color:#FFC72C">🚌 Day Trip</span>
+    </div>
+    <div id="trip-entries"></div>
+    <div class="trip-tip">
+      <strong>Travel Progression Tip:</strong> Daisies &amp; Brownies need 1 leader per 6 girls for local outings and 1 per 4 for overnight trips. Once you have your leader count confirmed, you'll know which trips are possible this year! Overnight trips (Field Museum, Shedd, MSI) also require additional GSNI permissions &amp; parent forms.
+    </div>
+  </div>
+
+  <!-- MEETINGS -->
+  <div id="section-meetings" class="section">
+    <p class="intro">Three months of meetings — each with 3 theme options for the girls to vote on! Mark your troop's choice for each month, then use it to plan badge orders and activities.</p>
+    <div class="meeting-tip">
+      💡 <strong>Tip:</strong> Share these options with parents the week before — have girls vote by emoji reply in your group chat (Band app, text, etc.)!
+    </div>
+    <div id="meeting-entries"></div>
+  </div>
+
+</div>
+
+<footer>GSNI-specific dates (Fall Product, Cookie) based on 2025–26 patterns. Confirm exact dates at girlscoutsni.org or GSNI Rallyhood.</footer>
+
+<script>
+// ── DATA ──────────────────────────────────────────────────────────────────
+
+const holidays = [
+  { month: "May", entries: [
+    { date: "May 9", label: "Troop 48099 Founded! 🎉", type: "troop", note: "Info session complete — official start of your troop's story." }
+  ]},
+  { month: "June", entries: [
+    { date: "Jun 14", label: "Flag Day", type: "civic", note: "Great badge tie-in: American Flag badge (Daisy) or My Country badge. Troop could make flags." }
+  ]},
+  { month: "July", entries: [
+    { date: "Jul 4", label: "Independence Day 🇺🇸", type: "civic", note: "America250 — GSNI has a free activity guide + 5-patch collection for the 250th anniversary of the Declaration. Download at girlscoutsni.org." },
+    { date: "Jul 20–25", label: "GSUSA National Convention", type: "national", note: "Washington, D.C. — once every 3 years. Not GSNI-sponsored but families can go independently." }
+  ]},
+  { month: "August", entries: [
+    { date: "Late Aug", label: "Fall Product Program Prep", type: "product", note: "Based on 2025 dates (Sep 16–Oct 27), troop leader training opens ~Aug 29. Watch GSNI Rallyhood for 2026 dates." }
+  ]},
+  { month: "September", entries: [
+    { date: "~Sep 16", label: "Fall Product Program Begins", type: "product", note: "Nuts, candy, and more — earns troop proceeds + head start on cookie incentives. Troop must participate to be eligible for 2027 cookie bonuses." },
+    { date: "~Sep 27", label: "Girl Scout Service Day", type: "service", note: "Annual national day of service — perfect first big service project for the troop!" },
+    { date: "Sep 30", label: "Membership Year Ends", type: "admin", note: "End of MY 2025–26. Your $91 registration covers through this date." }
+  ]},
+  { month: "October", entries: [
+    { date: "Oct 1", label: "New Membership Year Begins (MY27)", type: "admin", note: "Renewal is $65/girl for Fall '27–'28. No obligation to renew." },
+    { date: "~Oct 27", label: "Fall Product Program Ends", type: "product", note: "Wrap up nut/candy sales. Girls' earnings fund cookie season + troop activities." },
+    { date: "Oct 31", label: "🎃 Founder's Day — Juliette's Birthday!", type: "holiday", note: "Juliette Gordon Low was born Oct 31, 1860. Celebrate with a birthday party, Kim's Game, SWAPS, or a service project. Bonus: it's Halloween — perfect for Daisies!" }
+  ]},
+  { month: "November–December", entries: [
+    { date: "Nov–Dec", label: "Cookie Program Prep", type: "product", note: "Troop cookie chair training opens. Watch for GSNI Rallyhood announcements. Cookie chats begin in January." }
+  ]},
+  { month: "January 2027", entries: [
+    { date: "~Jan 6", label: "2027 Cookie Season Opens!", type: "product", note: "Order taking begins. Based on GSNI 2026 pattern: digital cookie links go live, paper card sales start. Booth sales follow ~4–6 weeks later." }
+  ]},
+  { month: "February 2027", entries: [
+    { date: "Feb 22", label: "World Thinking Day 🌍", type: "holiday", note: "Honors birthdays of Lord & Lady Baden-Powell. Girls do global-themed activities, donate to the Juliette Low World Friendship Fund. Earn the World Thinking Day award." }
+  ]},
+  { month: "March 2027", entries: [
+    { date: "Mar 12", label: "Girl Scouts' Birthday! 🎂", type: "holiday", note: "1912: Juliette registered the first 18 Girl Scouts in Savannah, GA. Celebrate with birthday bags for shelters, hospitals, or senior centers." },
+    { date: "Mar 8–14", label: "Girl Scout Week", type: "holiday", note: "Week of GS pride: daily challenges, Girl Scout Sunday (Mar 8), Girl Scout Sabbath (Mar 14). Earn the Girl Scout Week 2027 commemorative patch." }
+  ]},
+  { month: "April 2027", entries: [
+    { date: "Apr 1–30", label: "National Volunteer Month", type: "admin", note: "Perfect time to appreciate your troop's adult volunteers!" },
+    { date: "Apr 22", label: "Leader Appreciation Day", type: "holiday", note: "Girls write thank-you notes, make gifts, or take over part of a meeting to honor their leaders." }
+  ]}
+];
+
+const typeColors = {
+  holiday: { bg: "#FFF3CD", border: "#FFC72C", dot: "#FFC72C" },
+  troop:   { bg: "#E8F5E9", border: "#00573F", dot: "#00573F" },
+  product: { bg: "#FDE8D8", border: "#E67E22", dot: "#E67E22" },
+  national:{ bg: "#E3F2FD", border: "#1976D2", dot: "#1976D2" },
+  service: { bg: "#F3E5F5", border: "#7B1FA2", dot: "#7B1FA2" },
+  admin:   { bg: "#F5F5F5", border: "#757575", dot: "#757575" },
+  civic:   { bg: "#E8EAF6", border: "#3949AB", dot: "#3949AB" }
+};
+
+const fieldTrips = [
+  { type: "local", icon: "📍", title: "Replogle Globe Factory", location: "Broadview, IL (~20 min)", timing: "Summer–Fall 2026",
+    details: "You already reached out — their cartographer does educational tours! Perfect for a geography/maps badge.",
+    badge: "Daisy: Make the World a Better Place · Brownie: Making Connections",
+    action: "Send them proposed dates!" },
+  { type: "local", icon: "🐾", title: "Rainbow Animal Assisted Therapy / Glenview Library Visit", location: "Glenview, IL (local)", timing: "Summer 2026",
+    details: "The therapy dog group already visits the Glenview Library — easy to arrange and great for younger girls. Could pair with a library tour.",
+    badge: "Daisy: Friendly & Helpful petal · Brownie: Animal Habitats",
+    action: "Contact Glenview Library or Rainbow Animal Assisted Therapy" },
+  { type: "local", icon: "🌿", title: "Kamins Farm Sanctuary", location: "Northern IL", timing: "Summer–Fall 2026",
+    details: "Farm animal sanctuary field trip — wonderful nature and animals tie-in. Great for girls who voted for Animals or Nature in your interest survey.",
+    badge: "Daisy: Flower Garden (nature petals) · Brownie: Animal Habitats",
+    action: "Book a group visit" },
+  { type: "daytrip", icon: "🚌", title: "Field Museum — 'Dozin' with the Dinos' Overnight", location: "Chicago, IL (~30 min)", timing: "Fall 2026 or Spring 2027",
+    details: "Overnight sleepover in the museum with dinosaur fossils. Iconic GS experience for ages 5+. Books up FAST — plan 3–4 months ahead.",
+    badge: "Daisy: Exploring Energy · Brownie: Bugs (science exploration)",
+    action: "Check fieldmuseum.org for overnight dates NOW" }
+];
+
+const meetingThemes = [
+  { month: "June 2026", label: "First Official Meeting", options: [
+    { title: "🌼 Make Your Promise", level: "Daisy + Brownie",
+      desc: "Daisies earn the Daisy Promise Center (center of their flower). Brownies earn the Girl Scout Way badge. Both are the 'first badge' for front of vests — perfect kickoff!",
+      activities: ["Recite the Promise together", "Make friendship bracelets with trefoil charms", "Decorate vest/sash with troop number"] },
+    { title: "🌎 World Explorer", level: "All levels",
+      desc: "Tie in with the Replogle Globe Factory trip! Learn about maps, the trefoil, and Girl Scouts around the world (WAGGGS). Earn a geography-themed fun patch.",
+      activities: ["Make simple maps of your neighborhood", "Find where WAGGGS countries are on a globe", "Intro to SWAPS — make 'globe' SWAPS to trade"] },
+    { title: "🌱 Nature Detectives", level: "All levels",
+      desc: "Outdoor-focused meeting at a local park or library green space. Great for the Nature & Outdoors interest group!",
+      activities: ["Leaf/bark rubbings", "Bug observation journal", "Mini scavenger hunt"] }
+  ]},
+  { month: "July 2026", label: "Summer Meeting / Outing", options: [
+    { title: "🎨 Artist Studio", level: "Daisy: Making Art · Brownie: Art Explorer",
+      desc: "Creative session — painting, mixed media, or clay. Ties to Art & Creativity interest group. Could be done at a local studio for a special outing.",
+      activities: ["Make a group mural for the troop", "Create SWAPS from recycled materials", "Brownie Art Explorer badge work"] },
+    { title: "🍳 Junior Chefs", level: "Daisy: Cooking · Brownie: Home Scientist",
+      desc: "Simple no-bake cooking badges — perfect for hot summer. Kids love this one. Could be at a leader's home or community kitchen.",
+      activities: ["Make no-bake energy bites", "Fruit skewer designs", "Discuss food from countries in Girl Scouts (WAGGGS tie-in)"] },
+    { title: "🤝 Helping Hands", level: "Daisy: Responsible for What I Say & Do · Brownie: Playing the Past",
+      desc: "Service project meeting — make cards for a senior center, assemble snack bags for a shelter, or prep for a donation drive.",
+      activities: ["Write cards for seniors", "Sort and pack food donations", "Discuss why helping others is part of GS Promise"] }
+  ]},
+  { month: "August 2026", label: "Pre-Fall Kickoff", options: [
+    { title: "🍪 Cookie Prep + Entrepreneur Preview", level: "All levels",
+      desc: "Fun intro to the Cookie Program! Taste-test cookies, practice a 'sales pitch,' and talk about goals. Earns the Financial Literacy fun patch.",
+      activities: ["Cookie taste test & favorites vote", "Practice elevator pitch ('Would you like to buy cookies?')", "Set a troop cookie goal together"] },
+    { title: "🏕️ Camping Skills 101", level: "Daisy: Outdoor Art Explorer · Brownie: Outdoor Art Creator",
+      desc: "Prep for future overnight trips — tie knots, set up a tent, nature journal. Could be done in a backyard or local forest preserve.",
+      activities: ["Practice square & overhand knots", "Make a nature journal cover", "Intro to Leave No Trace"] },
+    { title: "🎭 Putting on a Show", level: "Daisy: Performer · Brownie: Performer",
+      desc: "Drama, music, and storytelling! Girls write a short skit about Juliette Low or their troop. Could serve double duty as a Founder's Day prep.",
+      activities: ["Read-aloud: Juliette Low story", "Write and perform a 2-min troop skit", "Make a simple prop (paper crown, trefoil badge)"] }
+  ]}
+];
+
+// ── RENDER CALENDAR ────────────────────────────────────────────────────────
+
+function renderCalendar() {
+  const container = document.getElementById('calendar-entries');
+  holidays.forEach(section => {
+    const group = document.createElement('div');
+    group.className = 'month-group';
+
+    const label = document.createElement('div');
+    label.className = 'month-label';
+    label.textContent = section.month;
+    group.appendChild(label);
+
+    const entries = document.createElement('div');
+    entries.className = 'month-entries';
+
+    section.entries.forEach((entry, i) => {
+      const tc = typeColors[entry.type];
+      const id = `cal-${section.month}-${i}`;
+
+      const card = document.createElement('div');
+      card.className = 'cal-entry';
+      card.style.background = tc.bg;
+      card.style.borderColor = tc.border;
+
+      card.innerHTML = `
+        <div class="cal-entry-header">
+          <div class="cal-entry-left">
+            <span class="dot" style="background:${tc.dot}"></span>
+            <span class="cal-date">${entry.date}</span>
+            <span class="cal-label">${entry.label}</span>
+          </div>
+          <span class="cal-chevron" id="chev-${id}">▼</span>
+        </div>
+        <div class="cal-note" id="note-${id}">${entry.note}</div>
+      `;
+
+      card.addEventListener('click', () => {
+        const note = document.getElementById('note-' + id);
+        const chev = document.getElementById('chev-' + id);
+        note.classList.toggle('open');
+        chev.textContent = note.classList.contains('open') ? '▲' : '▼';
+      });
+
+      entries.appendChild(card);
+    });
+
+    group.appendChild(entries);
+    container.appendChild(group);
+  });
+}
+
+// ── RENDER FIELD TRIPS ─────────────────────────────────────────────────────
+
+function renderTrips() {
+  const container = document.getElementById('trip-entries');
+  fieldTrips.forEach((trip, i) => {
+    const isDay = trip.type === 'daytrip';
+    const borderColor = isDay ? '#FFC72C' : '#00573F';
+    const headerBg = isDay ? '#FFFBF0' : '#F0FAF5';
+    const id = `trip-${i}`;
+
+    const card = document.createElement('div');
+    card.className = 'trip-card';
+    card.style.borderColor = borderColor;
+
+    card.innerHTML = `
+      <div class="trip-header" style="background:${headerBg}" onclick="toggleTrip('${id}')">
+        <div class="trip-header-left">
+          <span class="trip-icon">${trip.icon}</span>
+          <div>
+            <div class="trip-title">${trip.title}</div>
+            <div class="trip-meta">${trip.location} · ${trip.timing}</div>
+          </div>
+        </div>
+        <span class="cal-chevron" id="chev-${id}">▼</span>
+      </div>
+      <div class="trip-body" id="${id}">
+        <p class="trip-desc">${trip.details}</p>
+        <div class="trip-badge"><strong>🏅 Badge tie-in: </strong>${trip.badge}</div>
+        <div class="trip-action"><strong>⚡ Next action: </strong>${trip.action}</div>
+      </div>
+    `;
+
+    container.appendChild(card);
+  });
+}
+
+function toggleTrip(id) {
+  const body = document.getElementById(id);
+  const chev = document.getElementById('chev-' + id);
+  body.classList.toggle('open');
+  chev.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+// ── RENDER MEETINGS ────────────────────────────────────────────────────────
+
+const chosenMeetings = {};
+
+function renderMeetings() {
+  const container = document.getElementById('meeting-entries');
+  meetingThemes.forEach((month, mi) => {
+    const section = document.createElement('div');
+    section.className = 'meeting-month';
+
+    section.innerHTML = `
+      <div class="meeting-month-header">
+        <div class="meeting-month-label">${month.month}</div>
+        <div class="meeting-month-sub">${month.label}</div>
+      </div>
+      <div class="meeting-options" id="opts-${mi}"></div>
+      <div class="meeting-chosen-banner" id="banner-${mi}"></div>
+    `;
+
+    container.appendChild(section);
+
+    const optsContainer = document.getElementById('opts-' + mi);
+    month.options.forEach((opt, oi) => {
+      const optId = `opt-${mi}-${oi}`;
+      const bodyId = `body-${mi}-${oi}`;
+      const radioId = `radio-${mi}-${oi}`;
+
+      const card = document.createElement('div');
+      card.className = 'meeting-option';
+      card.id = optId;
+
+      const acts = opt.activities.map(a => `<li>${a}</li>`).join('');
+      card.innerHTML = `
+        <div class="meeting-option-header" onclick="toggleMeetingBody('${bodyId}', '${mi}', '${oi}')">
+          <div class="meeting-radio" id="${radioId}" onclick="event.stopPropagation(); chooseMeeting(${mi}, ${oi})"></div>
+          <div style="flex:1">
+            <div class="meeting-option-title">${opt.title}</div>
+            <div class="meeting-option-level">${opt.level}</div>
+          </div>
+          <span class="cal-chevron" id="chev-${bodyId}">▼</span>
+        </div>
+        <div class="meeting-option-body" id="${bodyId}">
+          <p class="meeting-desc">${opt.desc}</p>
+          <div class="meeting-activities-label">Activities:</div>
+          <ul class="meeting-activities">${acts}</ul>
+        </div>
+      `;
+
+      optsContainer.appendChild(card);
+    });
+  });
+}
+
+function toggleMeetingBody(bodyId, mi, oi) {
+  const body = document.getElementById(bodyId);
+  const chev = document.getElementById('chev-' + bodyId);
+  body.classList.toggle('open');
+  chev.textContent = body.classList.contains('open') ? '▲' : '▼';
+}
+
+function chooseMeeting(mi, oi) {
+  const month = meetingThemes[mi];
+  const alreadyChosen = chosenMeetings[mi] === oi;
+
+  // Clear all options for this month
+  month.options.forEach((_, idx) => {
+    const card = document.getElementById(`opt-${mi}-${idx}`);
+    const radio = document.getElementById(`radio-${mi}-${idx}`);
+    card.classList.remove('chosen');
+    radio.classList.remove('chosen');
+    radio.textContent = '';
+  });
+
+  const banner = document.getElementById(`banner-${mi}`);
+
+  if (alreadyChosen) {
+    delete chosenMeetings[mi];
+    banner.classList.remove('visible');
+    banner.textContent = '';
+  } else {
+    chosenMeetings[mi] = oi;
+    const card = document.getElementById(`opt-${mi}-${oi}`);
+    const radio = document.getElementById(`radio-${mi}-${oi}`);
+    card.classList.add('chosen');
+    radio.classList.add('chosen');
+    radio.textContent = '✓';
+    banner.classList.add('visible');
+    banner.innerHTML = `✅ ${month.month} vote: <em style="color:#333;font-weight:400">${month.options[oi].title}</em>`;
+  }
+}
+
+// ── TABS ───────────────────────────────────────────────────────────────────
+
+function switchTab(name) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('visible'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('visible');
+  event.target.classList.add('active');
+}
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+renderCalendar();
+renderTrips();
+renderMeetings();
+</script>
+</body>
+</html>
